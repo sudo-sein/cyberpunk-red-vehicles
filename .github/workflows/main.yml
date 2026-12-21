@@ -59,7 +59,7 @@ on:
   # available for release events, so if you add other events, you may need to
   # alter other parts of this workflow.
   release:
-    types: [published]
+    types: [ published ]
 
 
 jobs:
@@ -97,7 +97,7 @@ jobs:
         with:
           files: 'module.json'
         env:
-          VERSION: ${{steps.get_version.outputs.version-without-v}}
+          VERSION: ${{ steps.get_version.outputs.version-without-v }}
           URL: ${{ env.project_url }}
           MANIFEST: ${{ env.latest_manifest_url }}
           DOWNLOAD: ${{ env.release_module_url }}

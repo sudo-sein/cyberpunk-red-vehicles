@@ -1,325 +1,629 @@
 .cyberpunk-red-vehicles.vehicle-sheet .window-content {
-  background-color: var(--cpr-background-window, #eaeaea);
-  padding: 0.5rem;
+    background: var(--cpr-background-window, #eaeaea);
+    background-image: none;
+    color: var(--cpr-text-normal, #222);
+    font-family: var(--cpr-font-primary, "Jost"), sans-serif;
+    padding: 0.5rem;
+    --color-text-primary: var(--cpr-text-normal, #222);
+    --color-text-secondary: var(--cpr-text-icon-normal, #666);
+    --input-background-color: var(--cpr-background-box, #eaeaea);
+    --input-text-color: var(--cpr-text-normal, #222);
+    --input-border-color: var(--cpr-color-medium-grey, #666);
+    --input-focus-outline-color: var(--cpr-background-border, #b90202);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .window-content > form {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet img {
+    border: none;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet a {
+    color: inherit;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet a:hover {
+    text-shadow: 0 0 0.5rem var(--cpr-background-foundry-hover, #b90202);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet label {
+    color: var(--cpr-text-normal, #222);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet input::placeholder {
+    color: var(--cpr-text-placeholder, var(--cpr-text-normal, #666));
+    opacity: 0.65;
 }
 
 /* Header */
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-header {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-image {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border: 2px solid var(--cpr-background-border, #b90202);
-  clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
-  cursor: pointer;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 2px solid var(--cpr-background-border, #b90202);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+    cursor: pointer;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-header-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+    min-width: 0;
 }
 
-.cyberpunk-red-vehicles.vehicle-sheet .vehicle-name {
-  font-family: var(--cpr-font-hero, "Rubik", sans-serif);
-  font-size: var(--cpr-font-large, 1.5rem);
-  font-weight: bold;
-  border: none;
-  border-bottom: 2px solid var(--cpr-background-border, #b90202);
-  background: transparent;
-  color: var(--cpr-text-normal, #222);
-  width: 100%;
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-header input.vehicle-name {
+    font-family: var(--cpr-font-hero, "Rubik"), sans-serif;
+    font-size: var(--cpr-font-large, 1.5rem);
+    font-weight: bold;
+    border: none;
+    border-bottom: 2px solid var(--cpr-background-border, #b90202);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--cpr-text-normal, #222);
+    height: auto;
+    line-height: 1.2;
+    padding: 0.1rem 0;
+    width: 100%;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-header input.vehicle-name:focus {
+    outline: none;
+    box-shadow: none;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-type-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-type-row label {
-  font-weight: bold;
-  font-size: var(--cpr-font-small, 0.9rem);
-  white-space: nowrap;
+    font-weight: bold;
+    font-size: var(--cpr-font-small, 0.9rem);
+    white-space: nowrap;
 }
 
-.cyberpunk-red-vehicles.vehicle-sheet .vehicle-type-row select {
-  background-color: var(--cpr-background-box, #eaeaea);
-  border: 1px solid var(--cpr-background-border, #b90202);
-  color: var(--cpr-text-normal, #222);
-  font-family: var(--cpr-font-primary, "Jost", sans-serif);
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-slot {
+    flex: 1;
+    min-height: 2.15rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    background-color: var(--cpr-background-box, #eaeaea);
+    border: 1px solid var(--cpr-background-border, #b90202);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.cyberpunk-red-vehicles.vehicle-sheet .configure-from-item {
-  align-self: flex-start;
-  background-color: var(--cpr-background-header, #0d0b0c);
-  color: var(--cpr-color-white, #eaeaea);
-  border: 1px solid var(--cpr-background-border, #b90202);
-  cursor: pointer;
-  padding: 0.15rem 0.5rem;
-  font-size: var(--cpr-font-small, 0.9rem);
-  font-family: var(--cpr-font-primary, "Jost", sans-serif);
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-slot.is-empty {
+    border-style: dashed;
+    border-color: var(--cpr-color-medium-grey, #666);
 }
 
-.cyberpunk-red-vehicles.vehicle-sheet .configure-from-item:hover {
-  background-color: var(--cpr-background-foundry-hover, #b90202);
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-slot.is-drag-over {
+    border-style: solid;
+    border-color: var(--cpr-background-border, #b90202);
+    box-shadow: inset 0 0 0 1px var(--cpr-background-border, #b90202);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-img {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-open,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--cpr-text-normal, #222);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-open {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-name.is-missing {
+    color: var(--cpr-text-icon-normal, #666);
+    font-style: italic;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-placeholder {
+    flex: 1;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--cpr-text-icon-normal, #666);
+    font-size: var(--cpr-font-small, 0.9rem);
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-unlink {
+    cursor: pointer;
+    color: var(--cpr-text-icon-normal, #666);
+    flex-shrink: 0;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-source-unlink:hover {
+    color: var(--cpr-text-icon-highlight, #b90202);
 }
 
 /* SDP Bar */
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-sdp {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0;
-  border-top: 2px solid var(--cpr-background-border, #b90202);
-  border-bottom: 2px solid var(--cpr-background-border, #b90202);
-  margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-top: 2px solid var(--cpr-background-border, #b90202);
+    border-bottom: 2px solid var(--cpr-background-border, #b90202);
+    margin-bottom: 0.5rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-sdp > label {
-  font-weight: bold;
-  font-size: var(--cpr-font-normal, 1rem);
-  white-space: nowrap;
+    font-weight: bold;
+    font-size: var(--cpr-font-normal, 1rem);
+    white-space: nowrap;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .sdp-bar-track {
-  flex: 1;
-  height: 1rem;
-  background-color: var(--cpr-color-dark-grey, #444);
-  border-radius: 2px;
-  overflow: hidden;
+    flex: 1;
+    height: 1rem;
+    background-color: var(--cpr-color-dark-grey, #444);
+    border-radius: 2px;
+    overflow: hidden;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .sdp-bar-fill {
-  height: 100%;
-  background-color: var(--cpr-color-red, #b90202);
-  transition: width 0.3s ease;
+    height: 100%;
+    background-color: var(--cpr-color-red, #b90202);
+    transition: width 0.3s ease;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .sdp-values {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
-  white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    white-space: nowrap;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .sdp-values input,
+.cyberpunk-red-vehicles.vehicle-sheet .stat-field input,
+.cyberpunk-red-vehicles.vehicle-sheet .trunk-item-amount {
+    background-color: var(--cpr-background-box, #eaeaea);
+    border: 1px solid var(--cpr-color-medium-grey, #666);
+    border-radius: 3px;
+    box-shadow: none;
+    color: var(--cpr-text-normal, #222);
+    font-family: var(--cpr-font-primary, "Jost"), sans-serif;
+    text-align: center;
+    height: 1.65rem;
+    padding: 0 0.25rem;
+    box-sizing: border-box;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .sdp-values input {
-  width: 2.5rem;
-  text-align: center;
-  background-color: var(--cpr-background-box, #eaeaea);
-  border: 1px solid var(--cpr-color-medium-grey, #666);
-  color: var(--cpr-text-normal, #222);
-  font-family: var(--cpr-font-primary, "Jost", sans-serif);
+    width: 2.75rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .sdp-separator {
-  font-weight: bold;
+    font-weight: bold;
+    color: var(--cpr-text-normal, #222);
 }
 
 /* Stats Row */
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-stats {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .stat-field {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.2rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .stat-field label {
-  font-weight: bold;
-  font-size: var(--cpr-font-small, 0.9rem);
-}
-
-.cyberpunk-red-vehicles.vehicle-sheet .stat-field input {
-  background-color: var(--cpr-background-box, #eaeaea);
-  border: 1px solid var(--cpr-color-medium-grey, #666);
-  color: var(--cpr-text-normal, #222);
-  font-family: var(--cpr-font-primary, "Jost", sans-serif);
-  text-align: center;
+    font-weight: bold;
+    font-size: var(--cpr-font-small, 0.9rem);
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .stat-value-max {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .stat-value-max input {
-  width: 2.5rem;
-  text-align: center;
+    width: 2.75rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .stat-with-unit {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .stat-with-unit input {
-  flex: 1;
+    flex: 1;
+    min-width: 0;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .stat-unit {
-  font-size: var(--cpr-font-smaller, 0.7rem);
-  color: var(--cpr-color-medium-grey, #666);
-  white-space: nowrap;
+    font-size: var(--cpr-font-smaller, 0.7rem);
+    color: var(--cpr-text-icon-normal, #666);
+    opacity: 0.8;
+    white-space: nowrap;
 }
 
 /* Items Section */
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-items {
-  border-top: 2px solid var(--cpr-background-border, #b90202);
-  margin-bottom: 0.5rem;
+    border-top: 2px solid var(--cpr-background-border, #b90202);
+    margin-bottom: 0.5rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .items-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: var(--cpr-background-header, #0d0b0c);
-  color: var(--cpr-text-header, #eaeaea);
-  padding: 0.15rem 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--cpr-background-header, #0d0b0c);
+    color: var(--cpr-text-header, #eaeaea);
+    padding: 0.2rem 0.5rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .items-header h3 {
-  margin: 0;
-  font-size: var(--cpr-font-normal, 1rem);
-  border: none;
+    margin: 0;
+    font-size: var(--cpr-font-normal, 1rem);
+    color: var(--cpr-text-header, #eaeaea);
+    border: none;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-type-label {
-  font-size: var(--cpr-font-small, 0.9rem);
-  text-transform: capitalize;
-  padding: 0.1rem 0.5rem;
-  background-color: var(--cpr-background-cyberdeck-section-header, #ffc3b6);
-  margin: 0;
-  border: none;
+    font-size: var(--cpr-font-small, 0.9rem);
+    text-transform: capitalize;
+    padding: 0.15rem 0.5rem;
+    background-color: var(--cpr-background-cyberdeck-section-header, #ffc3b6);
+    color: var(--cpr-text-normal, #222);
+    margin: 0;
+    border: none;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-row {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.5rem;
+    color: var(--cpr-text-normal, #222);
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-row:nth-child(even) {
-  background-color: var(--cpr-background-row-even, #eaeaea);
+    background-color: var(--cpr-background-row-even, #eaeaea);
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-row:nth-child(odd) {
-  background-color: var(--cpr-background-row-odd, #ffc3b6);
+    background-color: var(--cpr-background-row-odd, #ffc3b6);
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-img {
-  border: none;
-  flex-shrink: 0;
+    border: none;
+    flex-shrink: 0;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-name {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .trunk-item-amount {
-  width: 3.25rem;
-  text-align: center;
-  background-color: var(--cpr-background-box, #eaeaea);
-  border: 1px solid var(--cpr-color-medium-grey, #666);
-  color: var(--cpr-text-normal, #222);
-  font-family: var(--cpr-font-primary, "Jost", sans-serif);
+    width: 3.25rem;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .trunk-item-amount[readonly] {
-  opacity: 0.85;
+    opacity: 0.85;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-edit,
-.cyberpunk-red-vehicles.vehicle-sheet .item-delete {
-  cursor: pointer;
-  color: var(--cpr-text-icon-normal, #666);
+.cyberpunk-red-vehicles.vehicle-sheet .item-delete,
+.cyberpunk-red-vehicles.vehicle-sheet .item-toggle-install,
+.cyberpunk-red-vehicles.vehicle-sheet .passenger-remove,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-install,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-uninstall,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-action,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-fire {
+    cursor: pointer;
+    color: var(--cpr-text-icon-normal, #666);
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .item-edit:hover,
-.cyberpunk-red-vehicles.vehicle-sheet .item-delete:hover {
-  color: var(--cpr-text-icon-highlight, #b90202);
+.cyberpunk-red-vehicles.vehicle-sheet .item-delete:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .item-toggle-install:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .passenger-remove:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-install:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-uninstall:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-action:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-fire:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-roll:hover {
+    color: var(--cpr-text-icon-highlight, #b90202);
+}
+
+/* Passengers */
+.cyberpunk-red-vehicles.vehicle-sheet .passengers-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--cpr-font-small, 0.9rem);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .passengers-seats-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--cpr-text-header, #eaeaea);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .passengers-seats-counter.is-over-capacity {
+    color: var(--cpr-color-red, #ff4d4d);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .passenger-add {
+    cursor: pointer;
+    color: var(--cpr-text-header, #eaeaea);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .passenger-add:hover {
+    color: var(--cpr-text-icon-highlight, #b90202);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .passenger-open {
+    cursor: pointer;
+    color: var(--cpr-text-normal, #222);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .passenger-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 2px;
+    border: 1px solid var(--cpr-color-medium-grey, #666);
+    background-color: var(--cpr-background-box, #eaeaea);
+    color: var(--cpr-text-normal, #222);
+    font-size: var(--cpr-font-smaller, 0.75rem);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .passenger-badge--demon {
+    border-color: var(--cpr-background-border, #b90202);
+    background-color: var(--cpr-background-header, #0d0b0c);
+    color: var(--cpr-text-header, #eaeaea);
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .items-empty {
-  padding: 0.5rem;
-  text-align: center;
-  color: var(--cpr-color-medium-grey, #666);
-  font-style: italic;
+    padding: 0.5rem;
+    margin: 0;
+    text-align: center;
+    color: var(--cpr-text-icon-normal, #666);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Mounted Weapons */
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-content {
+    margin: 0.15rem 0;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-grid {
+    grid-template-columns: 3.5rem minmax(0, 1fr) max-content 1.35rem 2rem 2rem;
+    min-height: 3.5rem;
+    height: auto;
+    color: var(--cpr-text-normal, #222);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-name .item-edit {
+    color: var(--cpr-text-normal, #222);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-mode {
+    padding: 0 0.35rem;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-mode li {
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-actions {
+    align-content: center;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-actions ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    margin: 0;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .weapon-actions .vehicle-weapon-uninstall {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.2rem;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-roll {
+    cursor: pointer;
+    color: var(--cpr-text-icon-normal, #222);
 }
 
 /* Notes Section */
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes {
-  border-top: 2px solid var(--cpr-background-border, #b90202);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100px;
+    border-top: 2px solid var(--cpr-background-border, #b90202);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 110px;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes h3 {
-  background-color: var(--cpr-background-header, #0d0b0c);
-  color: var(--cpr-text-header, #eaeaea);
-  padding: 0.15rem 0.5rem;
-  margin: 0;
-  font-size: var(--cpr-font-normal, 1rem);
-  border: none;
+    background-color: var(--cpr-background-header, #0d0b0c);
+    color: var(--cpr-text-header, #eaeaea);
+    padding: 0.2rem 0.5rem;
+    margin: 0;
+    font-size: var(--cpr-font-normal, 1rem);
+    border: none;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .editor {
-  flex: 1;
-  min-height: 80px;
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 85px;
 }
 
 .cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .editor-content {
-  background-color: var(--cpr-background-box, #eaeaea);
-  color: var(--cpr-text-normal, #222);
+    flex: 1;
+    min-height: 85px;
+    padding: 0.4rem 0.5rem;
+    background-color: var(--cpr-background-box, #eaeaea);
+    color: var(--cpr-text-normal, #222);
 }
 
-/* Configure Dialog */
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .editor-content p:first-child {
+    margin-top: 0;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .editor-edit {
+    color: var(--cpr-text-normal, #222);
+    background-color: var(--cpr-background-box, #eaeaea);
+    border: 1px solid var(--cpr-background-border, #b90202);
+    border-radius: 3px;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 120px;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror .editor-container {
+    flex: 1;
+    min-height: 85px;
+    background-color: var(--cpr-background-box, #eaeaea);
+    color: var(--cpr-text-normal, #222);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror .ProseMirror {
+    min-height: 85px;
+    padding: 0.4rem 0.5rem;
+    color: var(--cpr-text-normal, #222);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu {
+    background: var(--cpr-background-editor-header, #eaeaea);
+    border-bottom: 1px solid var(--cpr-background-border, #b90202);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu button,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu .pm-dropdown {
+    color: var(--cpr-text-foundry-input, #222);
+    background: var(--cpr-background-editor-button, #eaeaea);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu button i,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu .pm-dropdown i {
+    color: inherit;
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu button:hover,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu button.active,
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu .pm-dropdown li:hover {
+    color: var(--cpr-text-foundry-input, #222);
+    background: var(--cpr-background-editor-button-hover, #ccc);
+}
+
+.cyberpunk-red-vehicles.vehicle-sheet .vehicle-notes .prosemirror menu .pm-dropdown ul {
+    background: var(--cpr-background-editor-button, #eaeaea);
+    color: var(--cpr-text-foundry-input, #222);
+}
+
+/* Dialogs */
 .cyberpunk-red-vehicles.configure-dialog .form-group {
-  margin: 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0.5rem 0;
 }
 
-.cyberpunk-red-vehicles.configure-dialog select {
-  width: 100%;
-  padding: 0.25rem;
+.application.dialog .cyberpunk-red-vehicles.configure-dialog .form-group select,
+.window-app .cyberpunk-red-vehicles.configure-dialog .form-group select,
+.cyberpunk-red-vehicles.configure-dialog .form-group select {
+    width: 100%;
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    --input-background-color: var(--cpr-background-foundry-input, var(--cpr-background-box, #eaeaea));
+    --input-text-color: var(--cpr-text-foundry-input, var(--cpr-text-normal, #222));
+    --input-border-color: var(--cpr-background-chat-border, #666);
+    --input-focus-outline-color: var(--cpr-background-border, #b90202);
+    background: var(--cpr-background-foundry-input, var(--cpr-background-box, #eaeaea));
+    color: var(--cpr-text-foundry-input, var(--cpr-text-normal, #222));
+    border: 1px solid var(--cpr-background-chat-border, #666);
+    border-radius: 3px;
+    box-shadow: none;
+    box-sizing: border-box;
+    font-family: var(--cpr-font-primary, "Jost"), sans-serif;
 }
 
-.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-install,
-.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-uninstall,
-.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-action,
-.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-roll,
-.cyberpunk-red-vehicles.vehicle-sheet .vehicle-weapon-fire {
-  cursor: pointer;
+.application.dialog .cyberpunk-red-vehicles.configure-dialog .form-group select:focus,
+.window-app .cyberpunk-red-vehicles.configure-dialog .form-group select:focus,
+.cyberpunk-red-vehicles.configure-dialog .form-group select:focus {
+    outline: none;
+    border-color: var(--cpr-background-border, #b90202);
+    box-shadow: 0 0 0 1px var(--cpr-background-border, #b90202);
 }
 
-.cyberpunk-red-vehicles.vehicle-sheet .weapon-content {
-  margin: 0.15rem 0;
-}
-
-.cyberpunk-red-vehicles.vehicle-sheet .weapon-actions {
-  align-content: center;
-}
-
-.cyberpunk-red-vehicles.vehicle-sheet .weapon-actions .vehicle-weapon-uninstall {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.2rem;
+.application.dialog .cyberpunk-red-vehicles.configure-dialog .form-group select option,
+.window-app .cyberpunk-red-vehicles.configure-dialog .form-group select option,
+.cyberpunk-red-vehicles.configure-dialog .form-group select option {
+    background-color: var(--cpr-background-window, #eaeaea);
+    color: var(--cpr-text-normal, #222);
 }
